@@ -164,7 +164,7 @@
     "understandsIt": "Understands it.",
     "buildsIt": "Builds it.",
     "keepsItRunning": "Keeps it running.",
-    "iMRialtoIMapHow": "I'm Rialto. I build your business its own platform: inquiries, offers, team and invoices in one place, with AI that takes on the repeat work. It belongs to you, and I stay on after launch.",
+    "iMRialtoIMapHow": "A platform of your own, with AI that takes the repetitive work off your plate.",
     "seeTheWork": "See the work →",
     "plansPricing": "Plans & pricing",
     "intro": "Intro",
@@ -2973,6 +2973,9 @@
     "platformClosingLabel": "Your platform, fully built out"
   },
   "nana": {
+    "sendByEmail": "Send to Rialto by email",
+    "emailSent": "Sent to Rialto ✓",
+    "emailFailed": "The email did not go through. Please send it on WhatsApp.",
     "call": "Call",
     "questions": "{n, plural, one {# question} other {# questions}}",
     "micBlocked": "Microphone blocked. Allow it in your browser, or type instead.",

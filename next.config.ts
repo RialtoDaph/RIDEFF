@@ -16,15 +16,18 @@ const newsletterOn =
   !!e.NEWSLETTER_FROM &&
   ((provider === 'resend' && !!e.RESEND_API_KEY && !!e.RESEND_AUDIENCE_ID) || (provider === 'brevo' && !!e.BREVO_API_KEY && !!e.BREVO_LIST_ID));
 
+/** Same check as leadMailConfigured() in src/lib/nana/lead.ts: Nana only offers e-mail when it can send. */
+const nanaEmailOn = !!e.RESEND_API_KEY && !!(e.NANA_SUMMARY_FROM || e.NEWSLETTER_FROM);
+
 /**
- * Content-Security-Policy, report-only for now: violations show in the browser
- * console without blocking anything. Switch the header name to
- * Content-Security-Policy once Nana (chat + call), analytics and all pages run
- * clean (TODO.md → Technical follow-ups).
+ * Content-Security-Policy, enforced. Nana's voice call (WebRTC) loads its audio
+ * worklets from blob: URLs. Test a live call after changing this list or
+ * updating @elevenlabs/client.
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
+  // Dev needs eval for React's error overlay; production does not.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
@@ -40,7 +43,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  env: { NEXT_PUBLIC_NANA_AVATAR: nanaAvatar, NEXT_PUBLIC_NEWSLETTER_ON: newsletterOn ? '1' : '' },
+  env: { NEXT_PUBLIC_NANA_AVATAR: nanaAvatar, NEXT_PUBLIC_NEWSLETTER_ON: newsletterOn ? '1' : '', NEXT_PUBLIC_NANA_EMAIL_ON: nanaEmailOn ? '1' : '' },
   async headers() {
     return [
       {
@@ -51,7 +54,7 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           // Microphone only for Nana's voice call on this origin.
           { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), payment=(), usb=(), microphone=(self)' },
-          { key: 'Content-Security-Policy-Report-Only', value: csp },
+          { key: 'Content-Security-Policy', value: csp },
         ],
       },
     ];

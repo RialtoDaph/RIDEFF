@@ -21,6 +21,7 @@ export type NanaEvent =
   | 'nana_summary_created'
   | 'nana_summary_wa_rialto'
   | 'nana_summary_wa_self'
+  | 'nana_summary_email'
   | 'nana_summary_copy';
 
 /** Never sends message text, phone numbers or other personal data. */
