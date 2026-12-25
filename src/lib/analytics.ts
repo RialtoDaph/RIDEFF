@@ -1,4 +1,13 @@
-import { track } from '@vercel/analytics';
+import { track as vercelTrack } from '@vercel/analytics';
+import posthog from 'posthog-js';
+
+type Props = Record<string, string | number | boolean>;
+
+/** Every event goes to Vercel Analytics and, when configured, PostHog. */
+function track(name: string, props?: Props) {
+  vercelTrack(name, props);
+  if (posthog.__loaded) posthog.capture(name, props);
+}
 
 /**
  * Nana events (README → Nana → Analytics). Vercel Web Analytics sets no cookies;

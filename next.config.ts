@@ -29,8 +29,8 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "media-src 'self' data: blob:",
-  // Nana: ElevenLabs API/WebSocket and LiveKit WebRTC (US and EU residency).
-  "connect-src 'self' https://*.elevenlabs.io wss://*.elevenlabs.io https://*.livekit.cloud wss://*.livekit.cloud",
+  // Nana: ElevenLabs API/WebSocket and LiveKit WebRTC (US and EU residency). PostHog EU.
+  "connect-src 'self' https://eu.i.posthog.com https://*.elevenlabs.io wss://*.elevenlabs.io https://*.livekit.cloud wss://*.livekit.cloud",
   "worker-src 'self' blob:",
   "frame-ancestors 'self'",
   "base-uri 'self'",
