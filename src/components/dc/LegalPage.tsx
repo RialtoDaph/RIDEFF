@@ -119,6 +119,9 @@ Logic.prototype.render = function render() {
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"Wir nutzen Vercel Web Analytics, um zu sehen, welche Seiten aufgerufen werden. Es werden keine Cookies gesetzt und keine Nutzerprofile gebildet; Besuche werden ohne dauerhafte Kennung gezählt und nach 24 Stunden nicht mehr zugeordnet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO."}
           </p>
+          <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
+            {"Zusätzlich nutzen wir PostHog (PostHog Inc., USA; Speicherung in der EU, Frankfurt am Main). Erfasst werden Seitenaufrufe, Verweildauer und Scrolltiefe, Klicks auf Kontakt- und Anmeldelinks, die Bereichsauswahl auf der Build-Seite und die Nutzung von Nana (ohne Gesprächsinhalte), außerdem die verweisende Seite, Kampagnenangaben (UTM), Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache und Zeitzone. Ihre IP-Adresse wird bei der Übertragung technisch mitgesendet. Es werden keine Cookies gesetzt, nichts dauerhaft in Ihrem Browser gespeichert und keine Sitzungen aufgezeichnet; die zufällige Kennung besteht in Ihrem Browser nur, bis Sie die Seite neu laden oder schließen. Mit PostHog besteht ein Auftragsverarbeitungsvertrag; für Übermittlungen in die USA gelten das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, unser Interesse an der Verbesserung der Website. Widersprechen können Sie, indem Sie in Ihrem Browser „Do Not Track“ oder „Global Privacy Control“ aktivieren; dann erfasst PostHog nichts."}
+          </p>
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
             {"4. Schriftarten"}
           </h2>
