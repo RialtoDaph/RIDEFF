@@ -386,6 +386,9 @@
     }
   },
   "nana": {
+    "sendByEmail": {"de": "Per E-Mail an Rialto senden", "en": "Send to Rialto by email"},
+    "emailSent": {"de": "An Rialto gesendet ✓", "en": "Sent to Rialto ✓"},
+    "emailFailed": {"de": "E-Mail ging nicht raus. Bitte per WhatsApp senden.", "en": "The email did not go through. Please send it on WhatsApp."},
     "call": {
       "de": "Anrufen",
       "en": "Call"

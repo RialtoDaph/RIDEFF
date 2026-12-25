@@ -21,6 +21,8 @@ const avatarBg = AVATAR ? { backgroundImage: `url(${AVATAR})`, backgroundSize: '
  * set NEXT_PUBLIC_NANA_WA_SELF=1 in Vercel.
  */
 const WA_SELF = process.env.NEXT_PUBLIC_NANA_WA_SELF === '1';
+/** E-mail to Rialto: only offered when the server can send (next.config.ts). */
+const EMAIL_ON = process.env.NEXT_PUBLIC_NANA_EMAIL_ON === '1';
 
 class Logic extends DCLogic {
   WA = '4917632572420';
@@ -420,7 +422,7 @@ class Logic extends DCLogic {
     if (!res.ok) throw new Error(String(res.status));
     const d = await res.json();
     nanaEvent('nana_summary_created', { kind });
-    return { meta: d.kind + ' · ' + d.duration, text: d.text };
+    return { meta: d.kind + ' · ' + d.duration, text: d.text, kind };
   };
   endCall = async () => {
     if (this.ending) return;
@@ -502,8 +504,28 @@ class Logic extends DCLogic {
       }] : [{ from: 'sys', t: this.props.t("nana.sendFailed") }])]
     }));
   };
+  /** The button under a summary: the click is the consent to e-mail what is shown. */
+  sendEmail = async () => {
+    const sum = this.state.sum;
+    if (!sum || this.state.mail === 'sending') return;
+    this.setState({ mail: 'sending' });
+    let ok = false;
+    try {
+      const res = await fetch('/api/nana/email', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ sessionId: this.sid, kind: sum.kind, text: sum.text, consent: true })
+      });
+      ok = res.ok;
+    } catch (e) {}
+    // Edited or replaced while sending: the button stays usable for the new text.
+    if (!this.alive || this.state.sum !== sum) return;
+    if (ok) nanaEvent('nana_summary_email');
+    this.setState({ mail: ok ? 'sent' : 'failed' });
+  };
   resetSum = sum => ({
     sum,
+    mail: 'idle',
     editing: false,
     copied: false,
     mineOpen: false,
@@ -691,7 +713,10 @@ class Logic extends DCLogic {
       toggleEdit: () => this.setState(st => ({
         editing: !st.editing
       })),
+      mail: s.mail,
+      sendEmail: this.sendEmail,
       onSumText: e => this.setState({
+        mail: 'idle',
         sum: {
           ...s.sum,
           text: e.target.value
@@ -864,6 +889,13 @@ Logic.prototype.render = function render() {
                           <WhatsAppIcon width={18} height={18} />
                           {v.t("RideffNana.sendToRialtoOnWhatsApp")}
                         </a>
+                        {EMAIL_ON ? (<>
+                          <button onClick={v.sendEmail} disabled={v.mail === 'sending' || v.mail === 'sent'} style={{ border: "1px solid #17090A", background: v.mail === 'sent' ? "transparent" : "#17090A", color: v.mail === 'sent' ? "#17090A" : "#FFF7ED", borderRadius: "999px", padding: "11px 16px", font: "600 13px var(--font-sans)", cursor: v.mail === 'sent' ? "default" : "pointer", opacity: v.mail === 'sending' ? .6 : 1 }}>
+                            {v.t(v.mail === 'sent' ? "nana.emailSent" : "nana.sendByEmail")}
+                          </button>
+                          {v.mail === 'failed' ? (<span role="alert" style={{ font: "400 12px var(--font-sans)", color: "#DC2626" }}>{v.t("nana.emailFailed")}</span>) : null}
+                          <a href={v.href("/datenschutz")} target="_blank" rel="noopener" style={{ font: "400 11px var(--font-sans)", color: "#927A6D", textAlign: "center" }}>{v.t("RideffNana.privacy")}</a>
+                        </>) : null}
                         <div style={{ display: "flex", gap: "6px" }}>
                           <button onClick={v.copySum} style={{ flex: WA_SELF ? "0 0 auto" : "1", border: "1px solid #D3B9A0", background: "transparent", borderRadius: "999px", padding: "9px 12px", font: "500 13px var(--font-sans)", color: "#17090A", cursor: "pointer" }}>
                             {v.copyT}

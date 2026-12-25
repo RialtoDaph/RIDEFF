@@ -4,6 +4,24 @@ import React, { Fragment } from 'react';
 import { DCLogic, dcStyle, opt, useDC } from '@/lib/dc';
 
 
+/**
+ * Owner data for Impressum and Datenschutz. Fill in here, once. Text in
+ * [brackets] shows on the site as it is. Remove the draft banner below by hand
+ * once no placeholder is left.
+ */
+const OWNER = {
+  street: "[Straße und Hausnummer]",
+  city: "[PLZ Ort]",
+  phone: "[Telefonnummer]",
+  // Either the USt-IdNr. or „Kleinunternehmer gemäß § 19 UStG“.
+  vat: "[USt-IdNr. oder „Kleinunternehmer gemäß § 19 UStG“]",
+};
+
+// A section for a feature that is switched off would describe processing that does not happen.
+const WA_SELF = process.env.NEXT_PUBLIC_NANA_WA_SELF === "1";
+const NEWSLETTER_ON = process.env.NEXT_PUBLIC_NEWSLETTER_ON === "1";
+const EMAIL_ON = process.env.NEXT_PUBLIC_NANA_EMAIL_ON === "1";
+
 class Logic extends DCLogic {}
 
 Logic.prototype.render = function render() {
@@ -47,10 +65,10 @@ Logic.prototype.render = function render() {
               {"RIDEFF · Inhaber: Rialto Effendy"}
             </span>
             <span>
-              {"[Straße und Hausnummer]"}
+              {OWNER.street}
             </span>
             <span>
-              {"[PLZ Ort]"}
+              {OWNER.city}
             </span>
             <span>
               {"Deutschland"}
@@ -67,7 +85,7 @@ Logic.prototype.render = function render() {
               </a>
             </span>
             <span>
-              {"Telefon: [Telefonnummer]"}
+              {"Telefon: " + OWNER.phone}
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "16px", lineHeight: "1.6" }}>
@@ -75,7 +93,7 @@ Logic.prototype.render = function render() {
               {"Umsatzsteuer-ID"}
             </strong>
             <span>
-              {"Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr. oder „Kleinunternehmer gemäß § 19 UStG“]"}
+              {OWNER.vat.startsWith("Kleinunternehmer") ? OWNER.vat : "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: " + OWNER.vat}
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "16px", lineHeight: "1.6" }}>
@@ -105,7 +123,7 @@ Logic.prototype.render = function render() {
             {"1. Verantwortlicher"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
-            {"Rialto Effendy, RIDEFF, [Anschrift], E-Mail: hallo@rideff.com. Einen Datenschutzbeauftragten haben wir nicht bestellt, da keine gesetzliche Pflicht besteht."}
+            {"Rialto Effendy, RIDEFF, " + OWNER.street + ", " + OWNER.city + ", E-Mail: hallo@rideff.com. Einen Datenschutzbeauftragten haben wir nicht bestellt, da keine gesetzliche Pflicht besteht."}
           </p>
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
             {"2. Hosting und Aufruf der Website"}
@@ -132,7 +150,7 @@ Logic.prototype.render = function render() {
             {"5. Lokaler Speicher"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
-            {"Wir setzen keine Cookies. Im lokalen Speicher Ihres Browsers liegen nur Ihre Spracheinstellung (Schlüssel „rideff_lang“) und die Information, dass das Intro-Video in dieser Sitzung schon lief (Sitzungsspeicher, wird beim Schließen des Tabs gelöscht). Rechtsgrundlage ist § 25 Abs. 2 TDDDG. Diese Daten verlassen Ihr Gerät nicht."}
+            {"Wir setzen keine Cookies. Im lokalen Speicher Ihres Browsers liegt Ihre Spracheinstellung (Schlüssel „rideff_lang“). Im Sitzungsspeicher, der beim Schließen des Tabs gelöscht wird, merken wir uns, dass der Hinweis auf Nana schon angezeigt wurde (Schlüssel „rideff-nana-teased“). Rechtsgrundlage ist § 25 Abs. 2 TDDDG."}
           </p>
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
             {"6. Kontakt und Terminbuchung (Cal.com)"}
@@ -144,43 +162,49 @@ Logic.prototype.render = function render() {
             {"7. Nana (Chat- und Sprachassistent)"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
-            {"Auf jeder Seite können Sie Nana Fragen stellen, per Text oder per Sprache. Nana läuft auf ElevenLabs Agents ([Firma und Anschrift laut Auftragsverarbeitungsvertrag]; Verarbeitungsort [USA oder EU-Rechenzentrum, je nach Konto]). Unser Server stellt dafür einen kurzlebigen Zugang aus; Ihre Eingaben gehen danach direkt von Ihrem Browser an ElevenLabs, das die Antworten mit einem Sprachmodell erzeugt ([Sprachmodell-Anbieter laut Agent-Einstellung]). Mit ElevenLabs besteht ein Auftragsverarbeitungsvertrag; für Übermittlungen in die USA gelten das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln. Ihre Eingaben werden nicht zum Training von KI-Modellen verwendet. ElevenLabs speichert die Gesprächstexte 30 Tage, damit wir daraus Ihre Zusammenfassung erstellen können; danach werden sie gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Beantwortung Ihrer Anfrage, vorvertragliche Maßnahmen). Ohne Ihre Einwilligung (siehe unten) werden Chatverläufe nach Ende der Sitzung nicht gespeichert, spätestens nach [24 Stunden] gelöscht."}
+            {"Auf jeder Seite können Sie Nana Fragen stellen, per Text oder per Sprache. Nana läuft auf ElevenLabs Agents ([Firma und Anschrift laut Auftragsverarbeitungsvertrag]; Verarbeitungsort [USA oder EU-Rechenzentrum, je nach Konto]). Unser Server stellt dafür einen kurzlebigen Zugang aus; Ihre Eingaben gehen danach direkt von Ihrem Browser an ElevenLabs, das die Antworten mit einem Sprachmodell erzeugt ([Sprachmodell-Anbieter laut Agent-Einstellung]). Mit ElevenLabs besteht ein Auftragsverarbeitungsvertrag; für Übermittlungen in die USA gelten das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln. Ihre Eingaben werden nicht zum Training von KI-Modellen verwendet. ElevenLabs speichert die Gesprächstexte 30 Tage, damit wir daraus Ihre Zusammenfassung erstellen können; danach werden sie gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Beantwortung Ihrer Anfrage, vorvertragliche Maßnahmen)."}
           </p>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"Sprachanruf: Bevor ein Anruf startet, fragt Ihr Browser nach Zugriff auf das Mikrofon. Das Mikrofon wird nur während des Anrufs genutzt. Die Audiodaten werden in Echtzeit an ElevenLabs übertragen, in Text umgewandelt und beantwortet; Audioaufnahmen werden weder von uns noch von ElevenLabs gespeichert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie durch Beenden des Anrufs oder Entzug der Mikrofonfreigabe jederzeit widerrufen können."}
           </p>
+          {EMAIL_ON ? (
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
-            {"Speicherung im Kundenportal: Nur wenn Sie ausdrücklich zustimmen, dass Transkript und Zusammenfassung in Ihrem RIDEFF-Kundenportal gespeichert werden, speichern wir Transkript und Zusammenfassung bei Supabase (Supabase Inc., Serverstandort Frankfurt am Main) und ordnen sie Ihrer Anfrage bzw. Ihrem Kundenkonto im Portal zu. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit per E-Mail an hallo@rideff.com widerrufen; wir löschen die Daten dann. Ohne Widerruf löschen wir sie [12 Monate] nach der letzten Anfrage, sofern kein Vertrag zustande kommt."}
+            {"Zusammenfassung per E-Mail an uns: Nur wenn Sie unter der Zusammenfassung auf „Per E-Mail an Rialto senden“ klicken, erhalten wir die Zusammenfassung Ihres Gesprächs per E-Mail. Sie kann die Angaben enthalten, die Sie Nana genannt haben, zum Beispiel Name, Betrieb und Kontaktweg. Versanddienst ist Resend (Resend, Inc., USA); E-Mails an unsere Adresse werden über Cloudflare (Cloudflare, Inc., USA) weitergeleitet. Für Übermittlungen in die USA gelten das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit per E-Mail an hallo@rideff.com widerrufen können. Wir löschen die Daten, wenn sie für Ihre Anfrage nicht mehr erforderlich sind."}
           </p>
+          ) : null}
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
             {"8. WhatsApp"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"Wenn Sie auf einen WhatsApp-Link klicken (z. B. „An Rialto per WhatsApp senden“), öffnet sich WhatsApp mit einer vorausgefüllten Nachricht. Erst wenn Sie diese selbst absenden, wird sie über WhatsApp (WhatsApp Ireland Ltd., Meta) an uns übertragen. Für die Verarbeitung durch WhatsApp gilt deren Datenschutzerklärung. Wir nutzen Ihre Nachricht, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO)."}
           </p>
+          {WA_SELF ? (
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"„An mein WhatsApp senden“: Wenn Sie Ihre Telefonnummer eingeben und ausdrücklich zustimmen, schicken wir Ihnen die Zusammenfassung über die WhatsApp Business Platform (Meta Platforms Ireland Ltd.) [über Anbieter, falls genutzt]. Dafür werden Ihre Telefonnummer und die Zusammenfassung an Meta übermittelt. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO); Sie können sie jederzeit widerrufen, indem Sie „STOP“ antworten oder uns schreiben. Wir löschen Ihre Nummer nach [30 Tagen], sofern kein Vertrag zustande kommt."}
           </p>
+          ) : null}
+          {NEWSLETTER_ON ? (<>
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
             {"9. Newsletter"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"Wenn Sie unseren Newsletter abonnieren, speichern wir Ihre E-Mail-Adresse sowie Zeitpunkt und IP-Adresse von Anmeldung und Bestätigung. Sie erhalten erst nach Bestätigung des Links in einer E-Mail Nachrichten (Double-Opt-in). Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit über den Abmeldelink in jeder E-Mail widerrufen können. Versanddienst: [Resend, Inc., USA / Brevo (Sendinblue SAS), Frankreich], mit dem ein Auftragsverarbeitungsvertrag besteht. Nach der Abmeldung löschen wir Ihre Adresse; der Nachweis der früheren Einwilligung wird bis zu drei Jahre aufbewahrt."}
           </p>
+          </>) : null}
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
-            {"10. RIDEFF Life und Kundenportal"}
+            {(NEWSLETTER_ON ? "10" : "9") + ". RIDEFF Life und Kundenportal"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
             {"Die Web-App RIDEFF Life (app.rideff.com) und das Kundenportal (portal.rideff.com) sind eigene Dienste mit einer eigenen Datenschutzerklärung, die vor der Registrierung angezeigt wird. Dort eingesetzt werden insbesondere Supabase (Datenbank und Anmeldung, Supabase Inc., Serverstandort Frankfurt am Main), Stripe (Zahlungen, Stripe Payments Europe Ltd., Irland) und Anthropic (KI-Auswertung, Anthropic PBC, USA). Daten werden verschlüsselt gespeichert und nicht zum Training von KI-Modellen verwendet."}
           </p>
           <h2 style={{ fontSize: "20px", fontWeight: "700", margin: "8px 0 0" }}>
-            {"11. Ihre Rechte"}
+            {(NEWSLETTER_ON ? "11" : "10") + ". Ihre Rechte"}
           </h2>
           <p style={{ fontSize: "16px", lineHeight: "1.6", margin: "0" }}>
-            {"Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Schreiben Sie uns an hallo@rideff.com. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei [Aufsichtsbehörde Ihres Bundeslandes]."}
+            {"Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Schreiben Sie uns an hallo@rideff.com. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach."}
           </p>
           <p style={{ fontSize: "14px", color: "#79655D", margin: "0" }}>
-            {"Stand: Oktober 2026"}
+            {"Stand: Dezember 2026"}
           </p>
         </section>
         </>) : null}

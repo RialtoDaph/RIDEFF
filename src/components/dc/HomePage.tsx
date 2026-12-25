@@ -581,22 +581,6 @@ class Logic extends DCLogic {
       chipBd: s.i === 0 ? 'rgba(23,9,10,.25)' : 'rgba(255,238,219,.25)',
       chipFg: s.i === 0 ? '#17090A' : '#FFF7ED',
       chipBg: s.i === 0 ? 'rgba(255,238,219,.82)' : 'rgba(20,8,10,.82)',
-      prev: () => {
-        this.setState({
-          i: (s.i + 2) % 3
-        });
-        this.start();
-      },
-      next: () => {
-        this.setState({
-          i: (s.i + 1) % 3
-        });
-        this.start();
-      },
-      avatars: [[opt("/images/site-cafe.jpg"), this.props.t("Home.cafeClient")], [opt("/images/site-hotel.jpg"), this.props.t("Home.hotelClient")], [opt("/images/tic-shop.png"), this.props.t("Home.shopClient")]].map(v => ({
-        src: v[0],
-        ph: v[1]
-      })),
       ...this.tree(),
       runFeed: [['03:00', this.props.t("Home.backupCompleted")], ['08:02', this.props.t("Home.inquiryAnswered")], ['09:30', this.props.t("Home.invoiceR2026041Paid")], [this.props.t("Home.mon"), this.props.t("Home.weeklyReportSent")]].map((f, k) => ({
         t: f[0],
@@ -754,20 +738,8 @@ Logic.prototype.render = function render() {
         {" "}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,520px),1fr))", gap: "40px", padding: "16px 16px 28px clamp(20px,3vw,40px)", maxWidth: "1680px", margin: "0 auto", alignItems: "stretch" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "28px", justifyContent: "center", paddingTop: "112px" }}>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: ".1em", textTransform: "uppercase", color: "#5E4A43" }}>
-              {v.t("Home.aISystemsAppsWebEichstattDE")}
-            </div>
             <h1 className="hp-h1" style={{ margin: "0", fontSize: "clamp(43px,5.2vw,92px)", lineHeight: ".94", letterSpacing: "-0.055em", fontWeight: "600", textWrap: "balance" }}>
-              <span style={{ whiteSpace: "nowrap" }}>
-                {v.t("Home.onePerson")}
-                <span style={{ display: "inline-flex", verticalAlign: "middle", marginLeft: ".12em" }}>
-                  {(v.avatars ?? []).map((v, $index) => (<Fragment key={$index}>
-                    <span style={{ width: ".62em", height: ".62em", borderRadius: "50%", overflow: "hidden", border: "3px solid #FFF7ED", marginLeft: "-.16em", display: "inline-block" }}>
-                      <img src={v?.src} alt={v?.ph} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                    </span>
-                  </Fragment>))}
-                </span>
-              </span>
+              {v.t("Home.onePerson")}
               <br />
               {v.t("Home.understandsIt")}
               <br />
@@ -783,26 +755,9 @@ Logic.prototype.render = function render() {
               <a href={v.href("@cal")} target="_blank" rel="noopener" style={{ background: "#17090A", color: "#FFF7ED", borderRadius: "999px", padding: "17px 26px", fontWeight: "600", fontSize: "13px", letterSpacing: ".08em", textTransform: "uppercase" }} className="hv-9bccb67">
                 {v.t("common.ctaCall")}
               </a>
-              <a href={v.href("/work")} style={{ border: "1px solid #D3B9A0", borderRadius: "999px", padding: "17px 26px", fontWeight: "600", fontSize: "13px", letterSpacing: ".08em", textTransform: "uppercase" }}>
+              <a href={v.href("/work")} style={{ padding: "12px 8px", fontWeight: "600", fontSize: "13px", letterSpacing: ".08em", textTransform: "uppercase", textDecoration: "underline", textUnderlineOffset: "4px" }}>
                 {v.t("Home.seeTheWork")}
               </a>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "16px", paddingTop: "28px" }}>
-              <div style={{ flex: "1", borderTop: "1px dashed #D3B9A0" }} />
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <span style={{ fontSize: "44px", fontWeight: "500", letterSpacing: "-0.04em", lineHeight: "1" }}>
-                  {v.num}
-                  <span style={{ fontSize: "20px", color: "#927A6D" }}>
-                    {" / 03"}
-                  </span>
-                </span>
-                <button onClick={v.prev} style={{ width: "48px", height: "48px", borderRadius: "50%", border: "1px solid #D3B9A0", background: "none", cursor: "pointer", fontSize: "16px" }}>
-                  {"‹"}
-                </button>
-                <button onClick={v.next} style={{ width: "48px", height: "48px", borderRadius: "50%", border: "1px solid #D3B9A0", background: "none", cursor: "pointer", fontSize: "16px" }}>
-                  {"›"}
-                </button>
-              </div>
             </div>
           </div>
           <div ref={v.cardRef} style={{ position: "relative", marginTop: `${v.cardTop ?? ''}`, height: `${v.cardH ?? ''}`, borderRadius: "28px", overflow: "hidden", background: `${v.bg ?? ''}`, transition: "background .6s" }}>
